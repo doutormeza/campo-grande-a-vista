@@ -188,20 +188,20 @@ footer img{height:56px;margin-bottom:10px}
 @media(max-width:600px){main{padding:0 16px 80px}.topo .barra{padding:10px 16px}section{padding-top:72px}.cartao,.ficha{padding:20px}}
 
 /* Tabelas de muitas colunas (ações, ações civis, contratos): sempre em cartões, 2 por linha no computador */
-#tabela-acoes .tabela-wrap,#tabela-acps .tabela-wrap,#tabela-contratos .tabela-wrap{background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
-#tabela-acoes table,#tabela-acps table,#tabela-contratos table,
-#tabela-acoes thead,#tabela-acps thead,#tabela-contratos thead,
-#tabela-acoes tr,#tabela-acps tr,#tabela-contratos tr,
-#tabela-acoes td,#tabela-acps td,#tabela-contratos td{display:block;width:auto}
-#tabela-acoes thead,#tabela-acps thead,#tabela-contratos thead{position:absolute;left:-9999px}
-#tabela-acoes tbody,#tabela-acps tbody,#tabela-contratos tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:18px}
-@media(max-width:560px){#tabela-acoes tbody,#tabela-acps tbody,#tabela-contratos tbody{grid-template-columns:1fr}}
-#tabela-acoes tbody tr,#tabela-acps tbody tr,#tabela-contratos tbody tr{background:var(--branco);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);padding:10px 20px;margin:0}
-#tabela-acoes td,#tabela-acps td,#tabela-contratos td{border:0;padding:8px 0;display:grid;grid-template-columns:112px 1fr;gap:12px;text-align:left;white-space:normal;min-width:0}
-#tabela-acoes td+td,#tabela-acps td+td,#tabela-contratos td+td{border-top:1px dashed var(--linha)}
-#tabela-acoes td::before,#tabela-acps td::before,#tabela-contratos td::before{content:attr(data-label);font:700 10px/1.6 var(--r);text-transform:uppercase;letter-spacing:.8px;color:var(--suave);padding-top:2px}
-#tabela-acoes td>.tag,#tabela-acps td>.tag,#tabela-contratos td>.tag,#tabela-acoes td>a,#tabela-acps td>a,#tabela-contratos td>a{justify-self:start}
-#tabela-acoes tbody tr:hover td,#tabela-acps tbody tr:hover td,#tabela-contratos tbody tr:hover td{background:transparent}
+#tabela-acoes .tabela-wrap,#tabela-acps .tabela-wrap,#tabela-contratos .tabela-wrap,#tabela-obras .tabela-wrap{background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+#tabela-acoes table,#tabela-acps table,#tabela-contratos table,#tabela-obras table,
+#tabela-acoes thead,#tabela-acps thead,#tabela-contratos thead,#tabela-obras thead,
+#tabela-acoes tr,#tabela-acps tr,#tabela-contratos tr,#tabela-obras tr,
+#tabela-acoes td,#tabela-acps td,#tabela-contratos td,#tabela-obras td{display:block;width:auto}
+#tabela-acoes thead,#tabela-acps thead,#tabela-contratos thead,#tabela-obras thead{position:absolute;left:-9999px}
+#tabela-acoes tbody,#tabela-acps tbody,#tabela-contratos tbody,#tabela-obras tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:18px}
+@media(max-width:560px){#tabela-acoes tbody,#tabela-acps tbody,#tabela-contratos tbody,#tabela-obras tbody{grid-template-columns:1fr}}
+#tabela-acoes tbody tr,#tabela-acps tbody tr,#tabela-contratos tbody tr,#tabela-obras tbody tr{background:var(--branco);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);padding:10px 20px;margin:0}
+#tabela-acoes td,#tabela-acps td,#tabela-contratos td,#tabela-obras td{border:0;padding:8px 0;display:grid;grid-template-columns:112px 1fr;gap:12px;text-align:left;white-space:normal;min-width:0}
+#tabela-acoes td+td,#tabela-acps td+td,#tabela-contratos td+td,#tabela-obras td+td{border-top:1px dashed var(--linha)}
+#tabela-acoes td::before,#tabela-acps td::before,#tabela-contratos td::before,#tabela-obras td::before{content:attr(data-label);font:700 10px/1.6 var(--r);text-transform:uppercase;letter-spacing:.8px;color:var(--suave);padding-top:2px}
+#tabela-acoes td>.tag,#tabela-acps td>.tag,#tabela-contratos td>.tag,#tabela-obras td>.tag,#tabela-acoes td>a,#tabela-acps td>a,#tabela-contratos td>a,#tabela-obras td>a{justify-self:start}
+#tabela-acoes tbody tr:hover td,#tabela-acps tbody tr:hover td,#tabela-contratos tbody tr:hover td,#tabela-obras tbody tr:hover td{background:transparent}
 
 /* =========================================================
    TEMA PASTEL VERDE-AMARELO-AZUL (cores do Brasil, suaves)
@@ -374,7 +374,7 @@ nav.menu a:hover,nav.menu a.ativo{background:#E8EFF7;color:var(--verde);border-c
 .placar .confirmado::before{background:#4F7F64}.placar .noticiado::before{background:#B08A1E}.placar .indicio::before{background:#B23A3A}
 th{font:600 11px var(--r);letter-spacing:.5px;background:#F1F4F7}
 tbody tr:hover td{background:#F7F9FB}
-#tabela-acoes td::before,#tabela-acps td::before,#tabela-contratos td::before,td::before{font-family:var(--r);font-weight:600}
+#tabela-acoes td::before,#tabela-acps td::before,#tabela-contratos td::before,#tabela-obras td::before,td::before{font-family:var(--r);font-weight:600}
 details.mais summary{font:600 13px var(--r);text-transform:none;letter-spacing:0;color:var(--azul)}
 details.mais summary::before{color:var(--azul)}
 summary{color:var(--verde)}
@@ -397,3 +397,42 @@ footer .creditos{font-size:12px;color:#A9B7C6;margin-top:6px}
 /* números em fonte sem serifa (algarismos do mesmo tamanho) */
 .kpi .valor,.valor-ficha,.placar .ponto b,.passos li::before{font-family:var(--r);font-weight:700;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.5px}
 @media(max-width:480px){.marca{font-size:16px;gap:7px}.marca .bandeira{height:17px}.abre-menu{padding:9px 12px}.topo .barra{gap:10px}}
+
+/* contador de arrecadação e gastos (abaixo da foto) */
+.contador{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;background:var(--verde);color:#fff;margin-top:8px}
+.cont-item{padding:26px 28px;position:relative}
+.cont-item.receita{border-top:6px solid var(--cg-amarelo)}
+.cont-item.despesa{border-top:6px solid var(--cg-vermelho);border-left:1px solid rgba(255,255,255,.14)}
+.cont-rotulo{font:600 12.5px var(--r);letter-spacing:1.3px;text-transform:uppercase;color:#C9D6E4}
+.cont-valor{font:800 clamp(26px,3.6vw,44px)/1.1 var(--r);font-variant-numeric:tabular-nums;letter-spacing:-.5px;margin:10px 0 6px;color:#fff;white-space:nowrap}
+.cont-item.receita .cont-valor{color:#FFE45C}
+.cont-item.despesa .cont-valor{color:#FF8A80}
+.cont-dia{font-size:13.5px;color:#C9D6E4}
+.cont-dia b{color:#fff}
+.cont-nota{grid-column:1/-1;margin:0;padding:12px 28px 16px;font-size:12px;line-height:1.5;color:#A9B7C6;border-top:1px solid rgba(255,255,255,.14)}
+.cont-nota #cont-saldo{color:#fff;font-weight:700}
+.cont-nota a{color:#fff}
+@media(max-width:860px){.contador{grid-template-columns:1fr}.cont-item.despesa{border-left:0}.cont-item{padding:20px}.cont-valor{font-size:clamp(22px,7.4vw,32px)}.cont-nota{padding:12px 20px 16px}}
+
+/* fotos tipo perfil na tabela de subsídios */
+.pessoa{display:inline-flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 2px var(--cg-azul)}
+.avatar.iniciais{display:inline-flex;align-items:center;justify-content:center;background:#E8EFF7;color:var(--verde);font:700 15px var(--r)}
+
+/* mapa de obras paradas */
+.mapa{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:10px}
+.mapa-area{position:relative;border:1px solid var(--linha);border-radius:8px;overflow:hidden;background:#E9ECEF}
+.mapa-area img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.marcador{position:absolute;transform:translate(-50%,-50%);min-width:18px;height:18px;padding:0 4px;border-radius:99px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;font:700 11px/14px var(--r);color:#fff}
+.marcador.par{background:#B23A3A}.marcador.res{background:#B08A1E}.marcador.fed{background:var(--cg-azul)}
+.marcador:hover,.marcador.ativo{transform:translate(-50%,-50%) scale(1.35);z-index:2;box-shadow:0 0 0 3px rgba(14,42,71,.35)}
+.mapa-painel{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:16px;max-height:520px;overflow:auto}
+.mapa-item{padding:10px 0 10px 12px;border-left:3px solid var(--linha);margin-bottom:10px}
+.mapa-item.par{border-left-color:#B23A3A}.mapa-item.res{border-left-color:#B08A1E}.mapa-item.fed{border-left-color:var(--cg-azul)}
+.mapa-item strong{display:block;font-size:14.5px;line-height:1.35;color:var(--verde)}
+.mapa-meta{font-size:13px;color:var(--suave);margin-top:3px}
+.pt{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px #9AA5B1}
+.pt.par{background:#B23A3A}.pt.res{background:#B08A1E}.pt.fed{background:var(--cg-azul)}
+@media(max-width:860px){.mapa{grid-template-columns:1fr}.mapa-painel{max-height:none}}
+
+@media(max-width:480px){.tag.neutro{white-space:normal;max-width:100%}}

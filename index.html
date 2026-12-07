@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Campo Grande à Vista · Painel de fiscalização da gestão 2022-2026</title>
 <meta name="description" content="Painel com dados públicos oficiais sobre as contas, contratos, folha e processos da Prefeitura de Campo Grande/MS na gestão Adriane Lopes (2022-2026). Cada número com a fonte.">
-<link rel="stylesheet" href="estilo.css?v=22">
+<link rel="stylesheet" href="estilo.css?v=28">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -21,6 +21,7 @@
       <a href="#pedaladas">Pedaladas</a>
       <a href="#divida">Dívida</a>
       <a href="#licitacoes">Contratos</a>
+      <a href="#obras">Obras paradas</a>
       <a href="#tce">Tribunal</a>
       <a href="#folha">Salários</a>
       <a href="#nepotismo">Parentes</a>
@@ -49,6 +50,19 @@
       <img src="imagens/adriane-lopes-2022.jpg" alt="A prefeita Adriane Lopes discursa ao microfone em evento em Campo Grande, em 30 de junho de 2022." width="640" height="720">
       <figcaption><strong>Adriane Lopes</strong>, prefeita de Campo Grande desde abril de 2022.<br>Foto: Palácio do Planalto, 30/06/2022 (<a href="https://commons.wikimedia.org/wiki/File:Adriane_Lopes_in_June_2022.jpg" rel="noopener">Wikimedia Commons</a>), licença <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" rel="noopener">CC BY 2.0</a>.</figcaption>
     </figure>
+    <div class="contador" id="contador" aria-label="Contador de arrecadação e gastos da prefeitura em 2026">
+      <div class="cont-item receita">
+        <div class="cont-rotulo">Arrecadado pela prefeitura em 2026</div>
+        <div class="cont-valor" id="cont-receita" aria-live="off">R$ 4.985.439.192,60</div>
+        <div class="cont-dia">cerca de <b id="cont-dia-r"></b> por dia</div>
+      </div>
+      <div class="cont-item despesa">
+        <div class="cont-rotulo">Gasto pela prefeitura em 2026</div>
+        <div class="cont-valor" id="cont-despesa" aria-live="off">R$ 4.786.572.771,77</div>
+        <div class="cont-dia">cerca de <b id="cont-dia-d"></b> por dia</div>
+      </div>
+      <p class="cont-nota"><span id="cont-saldo"></span>. Valor oficial até 31/10/2026; depois disso o contador anda pela média diária do ano (é estimativa, não dado em tempo real). "Gasto" é a despesa liquidada, ou seja, serviço ou compra já entregue e reconhecido. Fonte: <span id="cont-fonte"></span>.</p>
+    </div>
   </section>
 
   <div class="legenda" aria-label="Legenda das etiquetas">
@@ -107,6 +121,22 @@
     <div id="tabela-contratos"></div>
   </section>
 
+  <section id="obras" aria-labelledby="t-obras">
+    <div class="rotulo">Placar de obras · dados do portal da prefeitura</div>
+    <h2 id="t-obras">Obras paradas</h2>
+    <p class="lead">O próprio Portal da Transparência da prefeitura marca a situação de cada contrato. Aqui entram as obras e reformas marcadas como "paralisado" e as que tiveram o contrato rescindido (desfeito antes do fim). O valor é o do contrato, não o já pago.</p>
+    <div class="grade g4" id="kpis-obras"></div>
+    <h3 class="mt">Mapa das obras paradas</h3>
+    <p class="sub">Cada ponto fica no bairro da obra (posição aproximada). <span class="pt par"></span> paralisada · <span class="pt res"></span> contrato rescindido · <span class="pt fed"></span> cadastro federal. Número no ponto = várias obras no mesmo bairro.</p>
+    <div class="mapa" id="mapa-obras"></div>
+    <p class="fonte"><span id="mapa-legenda"></span> Mapa: © colaboradores do <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (ODbL). Localização dos bairros: Nominatim/OpenStreetMap.</p>
+    <div class="grade mt" id="fichas-obras"></div>
+    <h3 class="mt">Uma por uma</h3>
+    <p class="sub">A situação é a registrada no portal na data da consulta; uma obra pode ter sido retomada depois sem o portal ser atualizado. Se você sabe de uma obra retomada ou parada que não está aqui, avise para conferirmos.</p>
+    <div class="ferramentas"><label for="busca-obras" class="rotulo">Buscar</label><input type="search" id="busca-obras" placeholder="bairro, obra, área..."></div>
+    <div id="tabela-obras"></div>
+  </section>
+
   <section id="tce" aria-labelledby="t-tce">
     <div class="rotulo">Controle externo</div>
     <h2 id="t-tce">Tribunal de Contas, Câmara e Lei Orgânica</h2>
@@ -118,8 +148,8 @@
     <h2 id="t-folha">Salários e supersalários</h2>
     <p class="lead">Ninguém no serviço público municipal pode ganhar mais que o salário da prefeita (Constituição, art. 37, XI). O salário de servidor por nome é público por decisão do STF (Tema 483).</p>
     <div class="grade" id="fichas-folha"></div>
-    <h3 class="mt">Os maiores salários brutos de outubro de 2026</h3><p class="sub">Bruto é o valor antes dos descontos. A coluna "Depois dos descontos" mostra o que sobrou depois do imposto, da previdência e do corte do teto. Em todos estes casos o corte do teto foi aplicado.</p>
-    <div class="ferramentas"><label for="busca-salarios" class="rotulo">Buscar</label><input type="search" id="busca-salarios" placeholder="nome, cargo, órgão..."></div>
+    <h3 class="mt">Quanto a prefeita e os secretários receberam de subsídio</h3><p class="sub">Desde 2025 o subsídio dos agentes políticos (prefeita, vice e secretários) aparece no Portal da Transparência como despesa em nome de cada um. Os valores abaixo são os pagos em cada ano, somados até dezembro de 2026. "Reservado" é o total empenhado (dinheiro separado no orçamento para pagar a pessoa). O portal não diz se o valor é bruto ou líquido, nem o cargo de cada um. Fotos: divulgação de candidaturas do TSE (licença CC BY 4.0), só de quem já foi candidato; os demais aparecem com as iniciais.</p>
+    <div class="ferramentas"><label for="busca-salarios" class="rotulo">Buscar</label><input type="search" id="busca-salarios" placeholder="nome..."></div>
     <div id="tabela-salarios"></div>
   </section>
 
@@ -236,7 +266,7 @@
   <p>Painel independente de fiscalização cidadã. Dados públicos, com fonte em cada número.</p>
   <p class="creditos">Bandeira de Campo Grande: <a href="https://commons.wikimedia.org/wiki/File:Bandeira_de_Campo_Grande.svg" rel="noopener">Wikimedia Commons</a>, domínio público. Foto da prefeita: Palácio do Planalto, CC BY 2.0.</p>
 </footer>
-<script src="dados.js?v=22"></script>
-<script src="app.js?v=22"></script>
+<script src="dados.js?v=28"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

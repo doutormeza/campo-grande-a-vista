@@ -149,6 +149,61 @@
     });
   }
 
+
+  /* Contador: valor oficial até o último RREO + estimativa pela média diária do ano */
+  function contador() {
+    var C = D.contador, box = $("#contador"); if (!C || !box) return;
+    var t0 = Date.parse(C.inicio), t1 = Date.parse(C.ate), tf = Date.parse(C.fim);
+    var dias = (t1 - t0) / 864e5;
+    var vr = C.receita / (t1 - t0), vd = C.despesa / (t1 - t0);
+    var nr = $("#cont-receita"), nd = $("#cont-despesa"), ns = $("#cont-saldo");
+    var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+    function tick() {
+      var agora = Math.min(Date.now(), tf), dt = Math.max(0, agora - t1);
+      var r = C.receita + vr * dt, d = C.despesa + vd * dt;
+      nr.textContent = fmt.format(r); nd.textContent = fmt.format(d);
+      ns.textContent = (r >= d ? "Sobra estimada: " : "Falta estimada: ") + fmt.format(Math.abs(r - d));
+    }
+    tick();
+    var lento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(tick, lento ? 1000 : 80);
+    $("#cont-dia-r").textContent = fmt.format(C.receita / dias).replace(/,\d\d$/, "");
+    $("#cont-dia-d").textContent = fmt.format(C.despesa / dias).replace(/,\d\d$/, "");
+    var f = $("#cont-fonte"); f.appendChild(linkSeguro(C.fonte.url, C.fonte.nome));
+  }
+
+
+  /* Mapa estático de obras paradas: imagem do OpenStreetMap + marcadores clicáveis */
+  function mapaObras() {
+    var M = D.mapaObras, box = $("#mapa-obras"); if (!M || !box) return;
+    var area = el("div", { classe: "mapa-area" });
+    area.style.aspectRatio = M.largura + " / " + M.altura;
+    area.appendChild(el("img", { src: M.imagem, alt: "Mapa da área urbana de Campo Grande com as obras paradas marcadas", loading: "lazy", width: String(M.largura), height: String(M.altura) }));
+    var painel = el("div", { classe: "mapa-painel", "aria-live": "polite" }, [el("p", { classe: "vazio", texto: "Toque num ponto do mapa para ver a obra." })]);
+    var ativo = null;
+    M.pontos.forEach(function (p) {
+      var tipos = p.itens.map(function (i) { return i.tipo; });
+      var cls = tipos.indexOf("par") > -1 ? "par" : (tipos.indexOf("res") > -1 ? "res" : "fed");
+      var b = el("button", { type: "button", classe: "marcador " + cls, "aria-label": p.itens.length + " obra(s): " + p.itens[0].obra, texto: p.itens.length > 1 ? String(p.itens.length) : "" });
+      b.style.left = p.x + "%"; b.style.top = p.y + "%";
+      b.addEventListener("click", function () {
+        if (ativo) ativo.classList.remove("ativo"); ativo = b; b.classList.add("ativo");
+        painel.textContent = "";
+        p.itens.forEach(function (i) {
+          painel.appendChild(el("div", { classe: "mapa-item " + i.tipo }, [
+            el("strong", { texto: i.obra }),
+            el("div", { classe: "mapa-meta", texto: i.situacao + (i.valor ? " · " + brl(i.valor) : "") }),
+            el("div", { classe: "mapa-meta", texto: i.prazo || "" })
+          ]));
+        });
+      });
+      area.appendChild(b);
+    });
+    box.appendChild(area);
+    box.appendChild(painel);
+    var leg = $("#mapa-legenda"); if (leg) leg.textContent = M.fora + " obras ficaram fora do mapa: pontes e campo em área rural, endereço não informado ou bairro não localizado. Elas estão na lista abaixo.";
+  }
+
   /* Tabela com busca */
   function tabela(alvo, linhas, colunas, buscaSel) {
     var box = $(alvo); if (!box) return;
@@ -165,6 +220,12 @@
           if (c.tipo === "brl") td = el("td", { classe: "num", texto: brl(v) });
           else if (c.tipo === "status") td = el("td", {}, [tag(v)]);
           else if (c.tipo === "link") td = el("td", {}, [linkSeguro(v, "abrir")]);
+          else if (c.tipo === "pessoa") {
+            var av = (l.foto && /^imagens\/perfis\/[a-z0-9-]+\.jpg$/.test(l.foto))
+              ? el("img", { src: l.foto, alt: "", width: "44", height: "44", loading: "lazy", classe: "avatar" })
+              : el("span", { classe: "avatar iniciais", "aria-hidden": "true", texto: String(v || "").split(" ").filter(function (w) { return w.length > 2; }).map(function (w) { return w[0]; }).slice(0, 2).join("") });
+            td = el("td", {}, [el("span", { classe: "pessoa" }, [av, el("span", { texto: String(v || "") })])]);
+          }
           else td = el("td", { texto: v == null ? "-" : String(v) });
           td.setAttribute("data-label", c.t);
           return td;
@@ -243,7 +304,7 @@
     kpis("#kpis-resumo", D.kpisResumo);
     kpis("#kpis-contas", D.kpisContas);
     (D.graficos || []).forEach(function (g) { barras("#" + g.alvo, g); });
-    ["contas", "pedaladas", "divida", "tce", "licitacoes", "folha", "nepotismo", "processos", "outrolado"].forEach(function (s) { fichas("#fichas-" + s, s); });
+    ["contas", "pedaladas", "divida", "tce", "licitacoes", "obras", "folha", "nepotismo", "processos", "outrolado"].forEach(function (s) { fichas("#fichas-" + s, s); });
     var la = $("#links-agir");
     if (la) (D.linksAgir || []).forEach(function (l) {
       la.appendChild(el("div", { classe: "cartao" }, [el("h3", { texto: l.nome }), el("p", { texto: l.para }), linkSeguro(l.url, "Abrir canal oficial")]));
@@ -251,7 +312,11 @@
     var pd = $("#pendencias");
     if (pd) (D.pendencias || []).forEach(function (p) { pd.appendChild(el("li", { texto: p })); });
     tabela("#tabela-capag", D.capag, [{ k: "ano", t: "Ano-base" }, { k: "nota", t: "Nota CAPAG" }, { k: "endividamento", t: "Endividamento" }, { k: "poupanca", t: "Poupança corrente" }, { k: "liquidez", t: "Liquidez" }, { k: "fonte", t: "Fonte", tipo: "link" }]);
-    tabela("#tabela-salarios", D.salarios, [{ k: "nome", t: "Nome" }, { k: "cargo", t: "Cargo" }, { k: "orgao", t: "Órgão" }, { k: "bruto", t: "Bruto (out/2026)", tipo: "brl" }, { k: "apos", t: "Depois dos descontos", tipo: "brl" }, { k: "teto", t: "Corte do teto" }, { k: "fonte", t: "Fonte", tipo: "link" }], "#busca-salarios");
+    tabela("#tabela-salarios", D.salarios, [{ k: "nome", t: "Nome", tipo: "pessoa" }, { k: "p2025", t: "Pago em 2025", tipo: "brl" }, { k: "p2026", t: "Pago em 2026", tipo: "brl" }, { k: "empenhado", t: "Reservado (empenhado)", tipo: "brl" }, { k: "fonte", t: "Fonte", tipo: "link" }], "#busca-salarios");
+    contador();
+    mapaObras();
+    kpis("#kpis-obras", D.kpisObras);
+    tabela("#tabela-obras", D.obras, [{ k: "obra", t: "Obra" }, { k: "area", t: "Área" }, { k: "situacao", t: "Situação no portal" }, { k: "prazo", t: "Contrato (início → fim)" }, { k: "valor", t: "Valor do contrato", tipo: "brl" }, { k: "status", t: "Origem", tipo: "status" }, { k: "fonte", t: "Fonte", tipo: "link" }], "#busca-obras");
     tabela("#tabela-contratos", D.contratos, [{ k: "objeto", t: "Objeto" }, { k: "empresa", t: "Empresa" }, { k: "valor", t: "Valor", tipo: "brl" }, { k: "data", t: "Data" }, { k: "problema", t: "Ponto de atenção" }, { k: "status", t: "Situação", tipo: "status" }, { k: "fonte", t: "Fonte", tipo: "link" }], "#busca-contratos");
     var A = D.acoes || [];
     var neg = A.filter(function (a) { return /^Negada/.test(a.liminar); }).length;
