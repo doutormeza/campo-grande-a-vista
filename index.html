@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Campo Grande à Vista · Painel de fiscalização da gestão 2022-2026</title>
 <meta name="description" content="Painel com dados públicos oficiais sobre as contas, contratos, folha e processos da Prefeitura de Campo Grande/MS na gestão Adriane Lopes (2022-2026). Cada número com a fonte.">
-<link rel="stylesheet" href="estilo.css?v=28">
+<link rel="stylesheet" href="estilo.css?v=29">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -16,12 +16,12 @@
     <a class="marca" href="#inicio"><img class="bandeira" src="imagens/bandeira-campo-grande.svg" alt="" width="34" height="24">Campo Grande <b>à Vista</b></a>
     <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Seções</button>
     <nav class="menu" id="menu" aria-label="Seções"><div class="lista">
+      <a href="#obras">Obras paradas</a>
       <a href="#resumo">Resumo</a>
       <a href="#contas">Contas</a>
       <a href="#pedaladas">Pedaladas</a>
       <a href="#divida">Dívida</a>
       <a href="#licitacoes">Contratos</a>
-      <a href="#obras">Obras paradas</a>
       <a href="#tce">Tribunal</a>
       <a href="#folha">Salários</a>
       <a href="#nepotismo">Parentes</a>
@@ -30,6 +30,7 @@
       <a href="#lei">Prisão?</a>
       <a href="#outro-lado">Outro lado</a>
       <a href="#agir">Agir</a>
+      <a class="aba-peticao" href="https://doutormeza.com.br/sistema/gabinett/dashboards/assinar-peticao.php?id=1&amp;empresa=56&amp;token=182a78a459a62a7fe8666be71594d763" target="_blank" rel="noopener">✍ Assine a petição</a>
     </div></nav>
   </div>
 </header>
@@ -70,6 +71,22 @@
     <span class="par"><span class="tag noticiado">Noticiado</span> só imprensa, ainda sem o documento</span>
     <span class="par"><span class="tag indicio">Indício a apurar</span> sinal nos números que pede explicação</span>
   </div>
+
+  <section id="obras" aria-labelledby="t-obras">
+    <div class="rotulo">Placar de obras · dados do portal da prefeitura</div>
+    <h2 id="t-obras">Obras paradas</h2>
+    <p class="lead">O próprio Portal da Transparência da prefeitura marca a situação de cada contrato. Aqui entram as obras e reformas marcadas como "paralisado" e as que tiveram o contrato rescindido (desfeito antes do fim). O valor é o do contrato, não o já pago.</p>
+    <div class="grade g4" id="kpis-obras"></div>
+    <h3 class="mt">Mapa das obras paradas</h3>
+    <p class="sub">Cada ponto fica no bairro da obra (posição aproximada). <span class="pt par"></span> paralisada · <span class="pt res"></span> contrato rescindido · <span class="pt fed"></span> cadastro federal. Número no ponto = várias obras no mesmo bairro.</p>
+    <div class="mapa" id="mapa-obras"></div>
+    <p class="fonte"><span id="mapa-legenda"></span> Mapa: © colaboradores do <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (ODbL). Localização dos bairros: Nominatim/OpenStreetMap.</p>
+    <div class="grade mt" id="fichas-obras"></div>
+    <h3 class="mt">Uma por uma</h3>
+    <p class="sub">A situação é a registrada no portal na data da consulta; uma obra pode ter sido retomada depois sem o portal ser atualizado. Se você sabe de uma obra retomada ou parada que não está aqui, avise para conferirmos.</p>
+    <div class="ferramentas"><label for="busca-obras" class="rotulo">Buscar</label><input type="search" id="busca-obras" placeholder="bairro, obra, área..."></div>
+    <div id="tabela-obras"></div>
+  </section>
 
   <section id="resumo" aria-labelledby="t-resumo">
     <div class="rotulo">Em 30 segundos</div>
@@ -119,22 +136,6 @@
     <h3 class="mt">Contratos com ponto de atenção</h3>
     <div class="ferramentas"><label for="busca-contratos" class="rotulo">Buscar</label><input type="search" id="busca-contratos" placeholder="empresa, objeto, valor..."></div>
     <div id="tabela-contratos"></div>
-  </section>
-
-  <section id="obras" aria-labelledby="t-obras">
-    <div class="rotulo">Placar de obras · dados do portal da prefeitura</div>
-    <h2 id="t-obras">Obras paradas</h2>
-    <p class="lead">O próprio Portal da Transparência da prefeitura marca a situação de cada contrato. Aqui entram as obras e reformas marcadas como "paralisado" e as que tiveram o contrato rescindido (desfeito antes do fim). O valor é o do contrato, não o já pago.</p>
-    <div class="grade g4" id="kpis-obras"></div>
-    <h3 class="mt">Mapa das obras paradas</h3>
-    <p class="sub">Cada ponto fica no bairro da obra (posição aproximada). <span class="pt par"></span> paralisada · <span class="pt res"></span> contrato rescindido · <span class="pt fed"></span> cadastro federal. Número no ponto = várias obras no mesmo bairro.</p>
-    <div class="mapa" id="mapa-obras"></div>
-    <p class="fonte"><span id="mapa-legenda"></span> Mapa: © colaboradores do <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (ODbL). Localização dos bairros: Nominatim/OpenStreetMap.</p>
-    <div class="grade mt" id="fichas-obras"></div>
-    <h3 class="mt">Uma por uma</h3>
-    <p class="sub">A situação é a registrada no portal na data da consulta; uma obra pode ter sido retomada depois sem o portal ser atualizado. Se você sabe de uma obra retomada ou parada que não está aqui, avise para conferirmos.</p>
-    <div class="ferramentas"><label for="busca-obras" class="rotulo">Buscar</label><input type="search" id="busca-obras" placeholder="bairro, obra, área..."></div>
-    <div id="tabela-obras"></div>
   </section>
 
   <section id="tce" aria-labelledby="t-tce">
@@ -230,6 +231,13 @@
       <li><strong>Vá à Justiça.</strong> Qualquer eleitor pode entrar com ação popular para anular ato que dá prejuízo ao dinheiro público, sem pagar custas (Lei 4.717/1965).</li>
     </ol>
     <div class="grade g3 mt" id="links-agir"></div>
+    <div class="peticao-caixa" id="peticao">
+      <div>
+        <h3>Petição pelo impeachment da prefeita</h3>
+        <p>Abaixo-assinado para pedir à Câmara Municipal a abertura do processo de cassação (Decreto-Lei 201/1967). A petição é organizada pelo autor deste painel, Oswaldo Meza Baptista. Assinar é escolha de cada um: os dados acima continuam valendo com ou sem a sua assinatura.</p>
+      </div>
+      <a class="botao-peticao" href="https://doutormeza.com.br/sistema/gabinett/dashboards/assinar-peticao.php?id=1&amp;empresa=56&amp;token=182a78a459a62a7fe8666be71594d763" target="_blank" rel="noopener">Assinar a petição</a>
+    </div>
   </section>
 
   <section id="metodo" aria-labelledby="t-metodo">
@@ -266,7 +274,7 @@
   <p>Painel independente de fiscalização cidadã. Dados públicos, com fonte em cada número.</p>
   <p class="creditos">Bandeira de Campo Grande: <a href="https://commons.wikimedia.org/wiki/File:Bandeira_de_Campo_Grande.svg" rel="noopener">Wikimedia Commons</a>, domínio público. Foto da prefeita: Palácio do Planalto, CC BY 2.0.</p>
 </footer>
-<script src="dados.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="dados.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

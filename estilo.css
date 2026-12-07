@@ -436,3 +436,13 @@ footer .creditos{font-size:12px;color:#A9B7C6;margin-top:6px}
 @media(max-width:860px){.mapa{grid-template-columns:1fr}.mapa-painel{max-height:none}}
 
 @media(max-width:480px){.tag.neutro{white-space:normal;max-width:100%}}
+
+/* PETIÇÃO */
+.menu a.aba-peticao{background:var(--cg-vermelho,#A32626);color:#fff!important;border-radius:6px;font-weight:700}
+.menu a.aba-peticao:hover,.menu a.aba-peticao:focus-visible{background:#7E1C1C;color:#fff}
+.peticao-caixa{margin-top:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#0E2A47;color:#fff;border-radius:12px;padding:22px 24px;border-left:6px solid var(--cg-amarelo,#F2C200)}
+.peticao-caixa h3{color:#fff;margin:0 0 6px}
+.peticao-caixa p{margin:0;color:#DCE4EE;max-width:62ch}
+.peticao-caixa>div{flex:1 1 320px}
+.botao-peticao{display:inline-block;background:var(--cg-amarelo,#F2C200);color:#0E2A47!important;font:800 16px var(--r);padding:14px 22px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.botao-peticao:hover,.botao-peticao:focus-visible{background:#FFE45C}
