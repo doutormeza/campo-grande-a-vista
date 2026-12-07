@@ -446,3 +446,12 @@ footer .creditos{font-size:12px;color:#A9B7C6;margin-top:6px}
 .peticao-caixa>div{flex:1 1 320px}
 .botao-peticao{display:inline-block;background:var(--cg-amarelo,#F2C200);color:#0E2A47!important;font:800 16px var(--r);padding:14px 22px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .botao-peticao:hover,.botao-peticao:focus-visible{background:#FFE45C}
+
+/* botão da petição logo abaixo da foto da capa */
+.capa-foto .botao-capa{display:block;text-align:center;margin:12px 0 10px;font-size:18px;padding:16px 20px;box-shadow:0 3px 0 #B89A00}
+
+/* botão da capa: vermelho moderno, letra branca */
+.capa-foto .botao-capa{background:linear-gradient(135deg,#E0262E 0%,#A8141B 100%);color:#fff!important;font:800 17px/1.2 var(--r);letter-spacing:.06em;text-transform:uppercase;padding:17px 22px;border-radius:999px;border:0;box-shadow:0 8px 20px rgba(168,20,27,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.capa-foto .botao-capa:hover,.capa-foto .botao-capa:focus-visible{background:linear-gradient(135deg,#E0262E 0%,#A8141B 100%);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(168,20,27,.45);filter:brightness(1.06)}
+.capa-foto .botao-capa:focus-visible{outline:3px solid #FCDD09;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.capa-foto .botao-capa{transition:none}.capa-foto .botao-capa:hover{transform:none}}
