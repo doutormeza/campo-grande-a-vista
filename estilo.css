@@ -290,3 +290,110 @@ summary{color:var(--verde)}
 
 /* rodapé azul suave */
 footer{background:linear-gradient(180deg,var(--pz),#CFDDF3);color:var(--azul);border-top:4px solid transparent;border-image:linear-gradient(90deg,#7CC49A 0 33.3%,#F2D56B 33.3% 66.6%,#8FA9DA 66.6% 100%) 1}
+
+/* =========================================================
+   TEMA SÓBRIO · CORES DA BANDEIRA DE CAMPO GRANDE
+   Bandeira (Wikimedia Commons): azul #0071BC, amarelo #FCDD09, vermelho #DA121A.
+   Azul vira a cor de base (escurecido para leitura); amarelo e vermelho só em filetes.
+   ========================================================= */
+:root{
+  --cg-azul:#0071BC;--cg-amarelo:#FCDD09;--cg-vermelho:#DA121A;
+  --verde:#0E2A47;          /* títulos: azul-marinho (derivado do azul da bandeira) */
+  --azul:#0A5A96;           /* links e detalhes */
+  --ouro:#C9A400;--ouro-texto:#6B5800;
+  --papel:#F6F7F9;--branco:#fff;--creme:#fff;
+  --texto:#1B222C;--suave:#5B6573;--linha:#DDE2E8;
+  --alerta:#A32626;--atencao:#8A6A12;--ok:#2E5E45;
+  --t:Georgia,"Times New Roman",serif;
+  --r:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --raio:8px;--sombra:0 1px 2px rgba(14,42,71,.06);
+}
+body{background:var(--papel)}
+a{color:var(--azul);text-decoration-color:rgba(10,90,150,.35)}
+a:hover{color:var(--verde)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--cg-azul)}
+
+/* títulos: serifa clássica, sem caixa alta, sem palavra colorida */
+h1,h2,h3{font-family:var(--t);font-weight:700;text-transform:none;letter-spacing:0;line-height:1.15;color:var(--verde)}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px}
+.ficha h3{font-size:19px;line-height:1.25}
+.enfase,.capa .enfase{font-family:inherit;font-style:normal;color:inherit}
+.rotulo{font:600 12px var(--r);letter-spacing:1.2px;color:var(--azul)}
+
+/* topo: branco com filete azul-amarelo-vermelho */
+header.topo{background:rgba(255,255,255,.96);border-bottom:1px solid var(--linha)}
+header.topo::before{height:4px;background:linear-gradient(90deg,var(--cg-azul) 0 70%,var(--cg-amarelo) 70% 85%,var(--cg-vermelho) 85% 100%)}
+.marca{font:700 20px var(--t);text-transform:none;letter-spacing:0;color:var(--verde);display:inline-flex;align-items:center;gap:10px}
+.marca b{color:var(--azul);font-weight:700}
+.marca .bandeira{height:22px;width:auto;border:1px solid var(--linha);border-radius:2px}
+.abre-menu{font:600 13px var(--r);letter-spacing:.3px;text-transform:none;background:var(--verde);color:#fff;border:0;border-radius:6px}
+.abre-menu:hover{background:#163C63}
+nav.menu{background:#fff}
+nav.menu a{font:500 14px var(--r);text-transform:none;letter-spacing:0;border-radius:6px}
+nav.menu a:hover,nav.menu a.ativo{background:#E8EFF7;color:var(--verde);border-color:#C9D7E7}
+
+/* capa: texto + foto, fundo branco, borda com filete da bandeira */
+.capa{background:#fff;color:var(--texto);border:1px solid var(--linha);border-top:6px solid var(--cg-azul);border-radius:10px;box-shadow:var(--sombra);grid-template-columns:1.55fr 1fr;align-items:stretch;padding:48px}
+.capa::after{display:none}
+.capa h1{color:var(--verde)}
+.capa .rotulo{color:var(--azul)}
+.capa .lead{color:#3A4552;margin-bottom:22px}
+.capa .lead strong{color:var(--verde)}
+.selo-aviso{background:#F4F6F9;border:0;border-left:3px solid var(--cg-azul);border-radius:4px;color:#3A4552}
+.selo-aviso strong,.selo-aviso a{color:var(--verde)}
+.capa-foto{margin:0;display:flex;flex-direction:column;gap:10px}
+.capa-foto img{width:100%;height:100%;max-height:520px;object-fit:cover;object-position:50% 18%;border-radius:6px;filter:saturate(.85);border-bottom:4px solid var(--cg-amarelo)}
+.capa-foto figcaption{font-size:12.5px;line-height:1.5;color:var(--suave)}
+.capa-foto figcaption strong{color:var(--texto)}
+.capa-foto figcaption a{color:var(--suave)}
+@media(max-width:860px){.capa{grid-template-columns:1fr;padding:28px 22px}.capa-foto img{max-height:320px}}
+
+/* etiquetas discretas */
+.tag{font:600 11px var(--r);letter-spacing:.4px;border-radius:4px;padding:3px 8px}
+.tag.confirmado{background:#E3ECE6;color:#24513B}
+.tag.noticiado{background:#F1ECDD;color:#6B5413}
+.tag.indicio{background:#F4E1E1;color:#8A1F1F}
+.tag.nao,.tag.neutro{background:#ECEFF3;color:var(--suave)}
+
+/* cartões e fichas: sem cor de enfeite, só um filete fino */
+.cartao,.ficha{border-radius:var(--raio)}
+.kpi::before{width:3px}
+.kpi.ouro::before{background:var(--cg-azul)}.kpi.bom::before{background:#4F7F64}.kpi.medio::before{background:#B08A1E}.kpi.ruim::before{background:#B23A3A}
+.kpi .valor,.valor-ficha{font-family:var(--t);font-weight:700}
+.kpi .valor{font-size:clamp(34px,3.6vw,44px)}
+.kpi.ouro .valor{color:var(--verde)}.kpi.bom .valor{color:#2E5E45}.kpi.medio .valor{color:#7A5C0C}.kpi.ruim .valor{color:#A32626}
+.ficha::before{height:3px}
+.ficha.confirmado::before{background:#4F7F64}.ficha.noticiado::before{background:#B08A1E}.ficha.indicio::before{background:#B23A3A}
+.valor-ficha{font-size:26px;color:var(--verde)}
+.quando,.fonte,.tempo .data,td.num,.medidor .escala,.grafico text{font-family:var(--r)}
+.medidor .trilho{background:linear-gradient(90deg,#8FB29C 0 60%,#D9C27A 60% 80%,#D08A8A 80% 100%)}
+.medidor .ponteiro{background:var(--verde)}
+.placar .ponto b{color:var(--verde);font:700 20px/1 var(--t)}
+.placar .confirmado::before{background:#4F7F64}.placar .noticiado::before{background:#B08A1E}.placar .indicio::before{background:#B23A3A}
+th{font:600 11px var(--r);letter-spacing:.5px;background:#F1F4F7}
+tbody tr:hover td{background:#F7F9FB}
+#tabela-acoes td::before,#tabela-acps td::before,#tabela-contratos td::before,td::before{font-family:var(--r);font-weight:600}
+details.mais summary{font:600 13px var(--r);text-transform:none;letter-spacing:0;color:var(--azul)}
+details.mais summary::before{color:var(--azul)}
+summary{color:var(--verde)}
+.tempo{border-left-color:#CED7E2}
+.tempo .data{color:var(--azul)}
+.tempo .item::before{background:var(--cg-azul)}
+.tempo .item.noticiado::before{background:#B08A1E}.tempo .item.confirmado::before{background:#4F7F64}.tempo .item.indicio::before{background:#B23A3A}
+.passos li::before{font:700 28px var(--t);color:var(--azul)}
+.nota-autor{background:#F4F6F9;border-left-color:var(--cg-azul)}
+
+/* régua da lei: tons de cinza-azulado até o vermelho escuro */
+.regua div{color:#1B222C}
+.regua b{font:700 16px var(--t);text-transform:none;color:inherit}
+.regua .n1{background:#E6EBF0}.regua .n2{background:#D7DEE6}.regua .n3{background:#EAD9C9}.regua .n4{background:#E2C1C1}.regua .n5{background:#8E2A2A;color:#fff}
+
+/* rodapé azul-marinho com filete da bandeira */
+footer{background:var(--verde);color:#D7E0EA;border-top:4px solid var(--cg-amarelo);border-image:none}
+footer a{color:#fff}
+footer .creditos{font-size:12px;color:#A9B7C6;margin-top:6px}
+/* números em fonte sem serifa (algarismos do mesmo tamanho) */
+.kpi .valor,.valor-ficha,.placar .ponto b,.passos li::before{font-family:var(--r);font-weight:700;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.5px}
+@media(max-width:480px){.marca{font-size:16px;gap:7px}.marca .bandeira{height:17px}.abre-menu{padding:9px 12px}.topo .barra{gap:10px}}

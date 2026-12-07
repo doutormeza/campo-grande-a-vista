@@ -7,13 +7,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Campo Grande à Vista · Painel de fiscalização da gestão 2022-2026</title>
 <meta name="description" content="Painel com dados públicos oficiais sobre as contas, contratos, folha e processos da Prefeitura de Campo Grande/MS na gestão Adriane Lopes (2022-2026). Cada número com a fonte.">
-<link rel="stylesheet" href="estilo.css?v=19">
+<link rel="stylesheet" href="estilo.css?v=22">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="barra">
-    <a class="marca" href="#inicio">Campo Grande <b>à Vista</b></a>
+    <a class="marca" href="#inicio"><img class="bandeira" src="imagens/bandeira-campo-grande.svg" alt="" width="34" height="24">Campo Grande <b>à Vista</b></a>
     <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Seções</button>
     <nav class="menu" id="menu" aria-label="Seções"><div class="lista">
       <a href="#resumo">Resumo</a>
@@ -35,16 +35,20 @@
 
 <main id="conteudo">
   <section class="capa" id="inicio">
-    <div>
+    <div class="capa-texto">
       <div class="rotulo">Gestão à vista · Prefeitura de Campo Grande/MS</div>
       <h1>Para onde vai o <span class="enfase">seu</span> dinheiro</h1>
       <p class="lead">As contas, os contratos, a folha e os processos da gestão da prefeita Adriane Lopes (abril de 2022 até hoje), lidos direto das fontes oficiais. Cada número tem link. Atualizado em <strong data-atualizado></strong>.</p>
-    </div>
     <aside class="selo-aviso" aria-label="Como ler este painel">
       <p><strong>Como ler:</strong> este painel mostra fatos e indicadores. Ele não acusa ninguém de crime. Quem decide se houve irregularidade é o Tribunal de Contas, a Câmara e a Justiça.</p>
       <p><strong>Presunção de inocência:</strong> investigado não é réu, e réu não é culpado até o fim do processo (Constituição, art. 5º, LVII).</p>
       <p>Viu um erro? A correção é publicada com data. Veja <a href="#metodo">Método</a>.</p>
     </aside>
+    </div>
+    <figure class="capa-foto">
+      <img src="imagens/adriane-lopes-2022.jpg" alt="A prefeita Adriane Lopes discursa ao microfone em evento em Campo Grande, em 30 de junho de 2022." width="640" height="720">
+      <figcaption><strong>Adriane Lopes</strong>, prefeita de Campo Grande desde abril de 2022.<br>Foto: Palácio do Planalto, 30/06/2022 (<a href="https://commons.wikimedia.org/wiki/File:Adriane_Lopes_in_June_2022.jpg" rel="noopener">Wikimedia Commons</a>), licença <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" rel="noopener">CC BY 2.0</a>.</figcaption>
+    </figure>
   </section>
 
   <div class="legenda" aria-label="Legenda das etiquetas">
@@ -230,8 +234,9 @@
 <footer>
   <img src="assinatura-doutormeza.png" alt="Oswaldo Meza @doutormeza" width="220" height="56">
   <p>Painel independente de fiscalização cidadã. Dados públicos, com fonte em cada número.</p>
+  <p class="creditos">Bandeira de Campo Grande: <a href="https://commons.wikimedia.org/wiki/File:Bandeira_de_Campo_Grande.svg" rel="noopener">Wikimedia Commons</a>, domínio público. Foto da prefeita: Palácio do Planalto, CC BY 2.0.</p>
 </footer>
-<script src="dados.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="dados.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

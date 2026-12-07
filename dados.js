@@ -8,7 +8,7 @@ window.DADOS = (function () {
   var CAPAG = "https://www.tesourotransparente.gov.br/ckan/dataset/capag-municipios";
   var D = "06/12/2026";
   var f = function (nome, url, data) { return { nome: nome, url: url, data: data || D }; };
-  var CINZA = "#C3CCC7";
+  var CINZA = "#C5CDD6";
 
   return {
     atualizado: "6 de dezembro de 2026",
@@ -45,7 +45,7 @@ window.DADOS = (function () {
       { alvo: "g-caixa", titulo: "Caixa livre após restos a pagar", serie: [{ r: "2021*", v: 207.74, cor: CINZA }, { r: "2022", v: 80.12 }, { r: "2023", v: -6.96 }, { r: "2024", v: -340.86 }, { r: "2025", v: -253.63 }], fontes: [f("RGF 2021 a 2025, Anexo 5 (*2021 = gestão anterior)", RGF24)] },
       { alvo: "g-saude", titulo: "Saúde", un: "%", minimo: 15, serie: [{ r: "2022", v: 29.22 }, { r: "2023", v: 30.6 }, { r: "2024", v: 36.04 }, { r: "2025", v: 31.4 }], fontes: [f("RREO, Anexo 14", RREO25)] },
       { alvo: "g-educacao", titulo: "Educação", un: "%", minimo: 25, serie: [{ r: "2022", v: 25.39 }, { r: "2023", v: 25.12 }, { r: "2024", v: 27.16 }, { r: "2025", v: 32.44 }], fontes: [f("RREO, Anexo 14", RREO25)] },
-      { alvo: "g-naopagas", titulo: "Restos a pagar liquidados e não pagos", serie: [{ r: "2021*", v: 153.52, cor: CINZA }, { r: "2022", v: 90.43 }, { r: "2023", v: 52.28 }, { r: "2024", v: 292.03, cor: "#E58A82" }, { r: "2025", v: 303.84, cor: "#E58A82" }], fontes: [f("RGF, Anexo 5 (*2021 = gestão anterior)", RGF)] },
+      { alvo: "g-naopagas", titulo: "Restos a pagar liquidados e não pagos", serie: [{ r: "2021*", v: 153.52, cor: CINZA }, { r: "2022", v: 90.43 }, { r: "2023", v: 52.28 }, { r: "2024", v: 292.03, cor: "#B85C5C" }, { r: "2025", v: 303.84, cor: "#B85C5C" }], fontes: [f("RGF, Anexo 5 (*2021 = gestão anterior)", RGF)] },
       { alvo: "g-divida", titulo: "Dívida consolidada líquida", un: "%", limite: 120, serie: [{ r: "2022", v: 6.35 }, { r: "2023", v: 6.28 }, { r: "2024", v: 5.98 }, { r: "2025", v: 8.95 }, { r: "2026 (ago)", v: 0.7 }], fontes: [f("RGF, Anexo 2 (2026: até agosto, número parcial que oscila durante o ano)", RGF)] },
       { alvo: "g-impcg", titulo: "Resultado previdenciário IMPCG", serie: [{ r: "2022", v: -26.68 }, { r: "2023", v: -87.65 }, { r: "2024", v: -137.22 }, { r: "2025", v: -128.88 }, { r: "2026 (out)", v: -173.95 }], fontes: [f("RREO, Anexo 4", RREO26)] }
     ],

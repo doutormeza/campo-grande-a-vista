@@ -75,14 +75,14 @@
     var Y = function (v) { return m.t + ((max - v) / (max - min)) * ih; };
     for (var g = 0; g <= 4; g++) {
       var gv = min + ((max - min) * g) / 4, y = Y(gv);
-      svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "#ECE7DC" }));
+      svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "#E6EAEF" }));
       var tx = s("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }); tx.textContent = Math.round(gv); svg.appendChild(tx);
     }
-    svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#9AA59F" }));
+    svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#8A95A3" }));
     cfg.serie.forEach(function (d, i) {
       var x = m.l + i * bw + bw * 0.18, w = bw * 0.64, y0 = Y(Math.max(d.v, 0)), h = Math.abs(Y(d.v) - Y(0));
-      var cor = d.v < 0 ? "#E58A82" : (cfg.limite != null && d.v > cfg.limite ? "#E58A82" : (cfg.alerta != null && d.v >= cfg.alerta ? "#EDB46A" : "#8FA9DA"));
-      if (cfg.minimo != null) cor = d.v < cfg.minimo ? "#E58A82" : "#7CC49A";
+      var cor = d.v < 0 ? "#B85C5C" : (cfg.limite != null && d.v > cfg.limite ? "#B85C5C" : (cfg.alerta != null && d.v >= cfg.alerta ? "#C9A44A" : "#5E84AD"));
+      if (cfg.minimo != null) cor = d.v < cfg.minimo ? "#B85C5C" : "#6F9A80";
       if (d.cor) cor = d.cor;
       var r = s("rect", { x: x, y: y0, width: w, height: Math.max(h, 1), rx: 3, fill: cor });
       var ti = s("title", {}); ti.textContent = d.r + ": " + d.v.toLocaleString("pt-BR") + (cfg.un || ""); r.appendChild(ti); svg.appendChild(r);
@@ -90,7 +90,7 @@
       var vt = s("text", { x: x + w / 2, y: vy, "text-anchor": "middle", "class": "rot" }); vt.textContent = d.v.toLocaleString("pt-BR") + (cfg.un || ""); svg.appendChild(vt);
       var lt = s("text", { x: x + w / 2, y: H - 12, "text-anchor": "middle" }); lt.textContent = d.r; svg.appendChild(lt);
     });
-    [["limite", "#C2453B", "limite legal"], ["minimo", "#2F8A5A", "mínimo legal"], ["alerta", "#C0741E", "alerta"]].forEach(function (L) {
+    [["limite", "#A32626", "limite legal"], ["minimo", "#2E5E45", "mínimo legal"], ["alerta", "#8A6A12", "alerta"]].forEach(function (L) {
       if (cfg[L[0]] == null) return;
       var y = Y(cfg[L[0]]);
       svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: L[1], "stroke-dasharray": "6 4", "stroke-width": 2 }));
