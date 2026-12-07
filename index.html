@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Campo Grande à Vista · Painel de fiscalização da gestão 2022-2026</title>
+<meta name="description" content="Painel com dados públicos oficiais sobre as contas, contratos, folha e processos da Prefeitura de Campo Grande/MS na gestão Adriane Lopes (2022-2026). Cada número com a fonte.">
+<link rel="stylesheet" href="estilo.css?v=19">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="barra">
+    <a class="marca" href="#inicio">Campo Grande <b>à Vista</b></a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Seções</button>
+    <nav class="menu" id="menu" aria-label="Seções"><div class="lista">
+      <a href="#resumo">Resumo</a>
+      <a href="#contas">Contas</a>
+      <a href="#pedaladas">Pedaladas</a>
+      <a href="#divida">Dívida</a>
+      <a href="#licitacoes">Contratos</a>
+      <a href="#tce">Tribunal</a>
+      <a href="#folha">Salários</a>
+      <a href="#nepotismo">Parentes</a>
+      <a href="#processos">Processos</a>
+      <a href="#acoes">Ações</a>
+      <a href="#lei">Prisão?</a>
+      <a href="#outro-lado">Outro lado</a>
+      <a href="#agir">Agir</a>
+    </div></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="capa" id="inicio">
+    <div>
+      <div class="rotulo">Gestão à vista · Prefeitura de Campo Grande/MS</div>
+      <h1>Para onde vai o <span class="enfase">seu</span> dinheiro</h1>
+      <p class="lead">As contas, os contratos, a folha e os processos da gestão da prefeita Adriane Lopes (abril de 2022 até hoje), lidos direto das fontes oficiais. Cada número tem link. Atualizado em <strong data-atualizado></strong>.</p>
+    </div>
+    <aside class="selo-aviso" aria-label="Como ler este painel">
+      <p><strong>Como ler:</strong> este painel mostra fatos e indicadores. Ele não acusa ninguém de crime. Quem decide se houve irregularidade é o Tribunal de Contas, a Câmara e a Justiça.</p>
+      <p><strong>Presunção de inocência:</strong> investigado não é réu, e réu não é culpado até o fim do processo (Constituição, art. 5º, LVII).</p>
+      <p>Viu um erro? A correção é publicada com data. Veja <a href="#metodo">Método</a>.</p>
+    </aside>
+  </section>
+
+  <div class="legenda" aria-label="Legenda das etiquetas">
+    <span class="par"><span class="tag confirmado">Confirmado</span> documento oficial</span>
+    <span class="par"><span class="tag noticiado">Noticiado</span> só imprensa, ainda sem o documento</span>
+    <span class="par"><span class="tag indicio">Indício a apurar</span> sinal nos números que pede explicação</span>
+  </div>
+
+  <section id="resumo" aria-labelledby="t-resumo">
+    <div class="rotulo">Em 30 segundos</div>
+    <h2 id="t-resumo">O retrato da gestão</h2>
+    <div class="grade g4" id="kpis-resumo"></div>
+  </section>
+
+  <section id="contas" aria-labelledby="t-contas">
+    <div class="rotulo">Contas públicas · Lei de Responsabilidade Fiscal</div>
+    <h2 id="t-contas">Nota C no Tesouro e folha no limite</h2>
+    <p class="lead">A CAPAG é a "nota de crédito" que o Tesouro Nacional dá a cada cidade, de A (boa pagadora) a D. Com nota C, a cidade não consegue empréstimo com garantia da União.</p>
+    <div class="grade g4" id="kpis-contas"></div>
+    <h3 class="mt">Nota CAPAG por ano</h3>
+    <div id="tabela-capag"></div>
+    <div class="grade g2 mt">
+      <div class="cartao grafico"><h3>Gasto com pessoal (% da receita)</h3><p class="sub">A Lei de Responsabilidade Fiscal manda não passar de 54%.</p><div id="g-pessoal"></div></div>
+      <div class="cartao grafico"><h3>Caixa livre depois de pagar as contas (R$ milhões)</h3><p class="sub">Negativo = faltou dinheiro para as contas deixadas para o ano seguinte.</p><div id="g-caixa"></div></div>
+      <div class="cartao grafico"><h3>Saúde (% dos impostos)</h3><p class="sub">Mínimo de 15% (Lei Complementar 141/2012).</p><div id="g-saude"></div></div>
+      <div class="cartao grafico"><h3>Educação (% dos impostos)</h3><p class="sub">Mínimo de 25% (Constituição, art. 212).</p><div id="g-educacao"></div></div>
+    </div>
+    <div class="grade mt" id="fichas-contas"></div>
+  </section>
+
+  <section id="pedaladas" aria-labelledby="t-pedaladas">
+    <div class="rotulo">Sinais nos números</div>
+    <h2 id="t-pedaladas">Teve <span class="enfase">pedalada</span>?</h2>
+    <p class="lead">"Pedalada" é empurrar conta para frente, gastar sem dinheiro em caixa ou mexer no orçamento para fechar a conta. Aqui estão os sinais que os relatórios oficiais mostram. Sinal não é prova: cada item diz quem precisa apurar.</p>
+    <div class="cartao grafico" ><h3>Contas já entregues e não pagas no fim do ano (R$ milhões)</h3><p class="sub">O serviço foi prestado, a prefeitura reconheceu, mas não pagou até 31 de dezembro.</p><div id="g-naopagas"></div></div>
+    <div class="grade" id="fichas-pedaladas"></div>
+  </section>
+
+  <section id="divida" aria-labelledby="t-divida">
+    <div class="rotulo">Endividamento e previdência</div>
+    <h2 id="t-divida">A dívida é baixa. O buraco está na previdência</h2>
+    <div class="grade g2">
+      <div class="cartao grafico"><h3>Dívida líquida (% da receita)</h3><p class="sub">Limite do Senado: 120%.</p><div id="g-divida"></div></div>
+      <div class="cartao grafico"><h3>Rombo anual da previdência dos servidores (IMPCG, R$ milhões)</h3><p class="sub">Receitas menos despesas do fundo. A prefeitura cobre a diferença.</p><div id="g-impcg"></div></div>
+    </div>
+    <div class="grade mt" id="fichas-divida"></div>
+  </section>
+
+  <section id="licitacoes" aria-labelledby="t-licitacoes">
+    <div class="rotulo">Licitações, contratos e operações</div>
+    <h2 id="t-licitacoes">Contratos sob suspeita</h2>
+    <p class="lead">Operações do Ministério Público e da polícia que atingem contratos da prefeitura. Em cada uma: a fase do caso e se a prefeita aparece pessoalmente.</p>
+    <div class="grade" id="fichas-licitacoes"></div>
+    <h3 class="mt">Contratos com ponto de atenção</h3>
+    <div class="ferramentas"><label for="busca-contratos" class="rotulo">Buscar</label><input type="search" id="busca-contratos" placeholder="empresa, objeto, valor..."></div>
+    <div id="tabela-contratos"></div>
+  </section>
+
+  <section id="tce" aria-labelledby="t-tce">
+    <div class="rotulo">Controle externo</div>
+    <h2 id="t-tce">Tribunal de Contas, Câmara e Lei Orgânica</h2>
+    <div class="grade" id="fichas-tce"></div>
+  </section>
+
+  <section id="folha" aria-labelledby="t-folha">
+    <div class="rotulo">Folha de pagamento</div>
+    <h2 id="t-folha">Salários e supersalários</h2>
+    <p class="lead">Ninguém no serviço público municipal pode ganhar mais que o salário da prefeita (Constituição, art. 37, XI). O salário de servidor por nome é público por decisão do STF (Tema 483).</p>
+    <div class="grade" id="fichas-folha"></div>
+    <h3 class="mt">Os maiores salários brutos de outubro de 2026</h3><p class="sub">Bruto é o valor antes dos descontos. A coluna "Depois dos descontos" mostra o que sobrou depois do imposto, da previdência e do corte do teto. Em todos estes casos o corte do teto foi aplicado.</p>
+    <div class="ferramentas"><label for="busca-salarios" class="rotulo">Buscar</label><input type="search" id="busca-salarios" placeholder="nome, cargo, órgão..."></div>
+    <div id="tabela-salarios"></div>
+  </section>
+
+  <section id="nepotismo" aria-labelledby="t-nepotismo">
+    <div class="rotulo">Parentes no poder</div>
+    <h2 id="t-nepotismo">Nepotismo</h2>
+    <p class="lead">Nomear parente até o 3º grau para cargo de confiança é proibido (Súmula Vinculante 13 do STF). Aqui só entra parentesco afirmado por fonte. Sobrenome igual não prova nada.</p>
+    <div class="grade" id="fichas-nepotismo"></div>
+  </section>
+
+  <section id="processos" aria-labelledby="t-processos">
+    <div class="rotulo">Justiça e eleição</div>
+    <h2 id="t-processos">Processos que envolvem a prefeita</h2>
+    <div class="grade" id="fichas-processos"></div>
+  </section>
+
+  <section id="acoes" aria-labelledby="t-acoes">
+    <div class="rotulo">Tribunal de Justiça de MS · ações populares e civis públicas</div>
+    <h2 id="t-acoes">Ações na <span class="enfase">Justiça</span> contra a prefeitura</h2>
+    <p class="lead">Ação popular é o processo que qualquer eleitor pode abrir para anular um ato que dá prejuízo ao dinheiro público, sem pagar custas (Lei 4.717/1965). Liminar é a decisão provisória do juiz no começo do caso. Ter ação aberta não significa culpa: até hoje nenhuma destas ações terminou com condenação.</p>
+    <div class="grade g4" id="kpis-acoes"></div>
+    <h3 class="mt">As ações populares da gestão, uma por linha</h3>
+    <div class="ferramentas"><label for="busca-acoes" class="rotulo">Buscar</label><input type="search" id="busca-acoes" placeholder="tema, número, situação..."></div>
+    <div id="tabela-acoes"></div>
+    <p class="nota-autor" id="nota-acoes"></p>
+    <h3 class="mt">Ações civis públicas contra a prefeitura</h3>
+    <p class="sub">Ação civil pública é o processo que o Ministério Público (e algumas associações) abre para obrigar a prefeitura a cumprir um dever, como consertar um posto de saúde. Ela é contra a prefeitura, não contra a pessoa da prefeita. Estas foram noticiadas pela imprensa; quase todas sem número divulgado.</p>
+    <div class="grade g4" id="kpis-acps"></div>
+    <div class="ferramentas"><label for="busca-acps" class="rotulo">Buscar</label><input type="search" id="busca-acps" placeholder="saúde, abrigo, IPTU..."></div>
+    <div id="tabela-acps"></div>
+    <p class="sub mt">Improbidade: nenhuma ação de improbidade com a prefeita como ré foi encontrada. Há uma investigação (inquérito civil 06.2026.00000715-8, sob sigilo) do Ministério Público sobre o IPTU de imóveis da prefeita; investigação não é acusação.</p>
+  </section>
+
+  <section id="tempo" aria-labelledby="t-tempo">
+    <div class="rotulo">Do começo até hoje</div>
+    <h2 id="t-tempo">Linha do tempo</h2>
+    <div class="tempo" id="linha-tempo"></div>
+  </section>
+
+  <section id="lei" aria-labelledby="t-lei">
+    <div class="rotulo">O que a lei prevê · em tese</div>
+    <h2 id="t-lei">O que pode dar <span class="enfase">prisão</span> ou <span class="enfase">inelegibilidade</span></h2>
+    <p class="lead">Esta parte explica a lei para qualquer gestor. Ela não diz que a prefeita cometeu esses atos. Mostra o que acontece se um fato for comprovado no fim do processo.</p>
+    <div class="regua" role="list" aria-label="Régua de gravidade">
+      <div class="n1" role="listitem"><b>Falha</b>Erro formal ou contas com ressalva. Tribunal de Contas recomenda ou multa.</div>
+      <div class="n2" role="listitem"><b>Multa pessoal</b>Infração fiscal (Lei 10.028): multa de 30% do salário anual. Não tira o direito de concorrer.</div>
+      <div class="n3" role="listitem"><b>Improbidade</b>Juiz pode tirar o cargo e mandar devolver o dinheiro. Com dano e enriquecimento: fica inelegível.</div>
+      <div class="n4" role="listitem"><b>Cassação</b>Câmara (2/3) ou Justiça Eleitoral. Inelegível por 8 anos.</div>
+      <div class="n5" role="listitem"><b>Crime</b>Peculato, corrupção, fraude em licitação. Pena de prisão e inelegibilidade.</div>
+    </div>
+    <details>
+      <summary>As 4 etapas de um caso (investigação, denúncia, condenação, fim do processo)</summary>
+      <ol>
+        <li><strong>Investigação:</strong> polícia, Ministério Público, Tribunal de Contas ou CPI juntam provas. Ninguém é réu ainda.</li>
+        <li><strong>Denúncia:</strong> o Ministério Público acusa na Justiça. Se o juiz aceita, a pessoa vira ré.</li>
+        <li><strong>Condenação:</strong> ainda cabem recursos. Mas, pela Ficha Limpa, a condenação por um tribunal (colegiado) já deixa a pessoa inelegível.</li>
+        <li><strong>Trânsito em julgado:</strong> acabaram os recursos. Só aqui vem a prisão como pena e a suspensão dos direitos políticos por improbidade.</li>
+      </ol>
+      <p>Prisão preventiva (antes da condenação) só cabe em crime com pena máxima acima de 4 anos e risco concreto ao processo (Código de Processo Penal, arts. 312 e 313).</p>
+    </details>
+    <div class="grade g3 mt" id="quadro-leis"></div>
+  </section>
+
+  <section id="outro-lado" aria-labelledby="t-outro">
+    <div class="rotulo">Contraditório</div>
+    <h2 id="t-outro">O outro lado</h2>
+    <p class="lead">Fiscalização séria mostra também o que está certo e o que a prefeitura respondeu.</p>
+    <div class="grade" id="fichas-outrolado"></div>
+  </section>
+
+  <section id="agir" aria-labelledby="t-agir">
+    <div class="rotulo">Cidadão fiscal</div>
+    <h2 id="t-agir">Como você pode agir</h2>
+    <ol class="passos">
+      <li><strong>Peça o documento.</strong> Pela Lei de Acesso à Informação, a prefeitura tem 20 dias (mais 10) para responder. Peça cópia de notas e contratos, não "explicações". Você não precisa dizer o motivo.</li>
+      <li><strong>Sem resposta? Denuncie.</strong> Ministério Público Estadual (verba municipal), MPF e CGU (verba federal, como SUS e FNDE), Tribunal de Contas do Estado (contas e licitações).</li>
+      <li><strong>Leve à Câmara.</strong> Qualquer eleitor pode pedir a abertura de processo de cassação por infração político-administrativa (Decreto-Lei 201/1967, art. 5º).</li>
+      <li><strong>Vá à Justiça.</strong> Qualquer eleitor pode entrar com ação popular para anular ato que dá prejuízo ao dinheiro público, sem pagar custas (Lei 4.717/1965).</li>
+    </ol>
+    <div class="grade g3 mt" id="links-agir"></div>
+  </section>
+
+  <section id="metodo" aria-labelledby="t-metodo">
+    <div class="rotulo">Transparência sobre o painel</div>
+    <h2 id="t-metodo">Método, fontes e correções</h2>
+    <div class="grade g2">
+      <div class="cartao">
+        <h3>De onde vêm os dados</h3>
+        <ul>
+          <li>Tesouro Nacional: relatórios fiscais (SICONFI) e CAPAG, lidos pela API oficial.</li>
+          <li>Portal Nacional de Contratações Públicas (PNCP) e Diário Oficial (Diogrande).</li>
+          <li>Tribunal de Contas de MS, Ministério Público, MPF, Justiça Eleitoral.</li>
+          <li>Imprensa (marcado como "Noticiado") e o painel independente Meza Dados.</li>
+        </ul>
+        <p>Data da consulta: <strong data-atualizado></strong>. Os relatórios fiscais são declarados pela própria prefeitura e podem ser corrigidos depois.</p>
+      </div>
+      <div class="cartao">
+        <h3>Regras deste painel</h3>
+        <ul>
+          <li>Nenhum número sem fonte. Nenhum parentesco deduzido por sobrenome.</li>
+          <li>Investigação é mostrada como investigação, com a fase do caso.</li>
+          <li>A resposta da prefeitura entra quando foi publicada.</li>
+          <li>Pedido de correção ou direito de resposta: o texto corrigido sai com data, no mesmo lugar.</li>
+        </ul>
+        <p>Este painel é informativo e não substitui parecer jurídico sobre caso concreto.</p>
+      </div>
+    </div>
+    <div class="cartao mt"><h3>O que ainda não foi possível conferir</h3><ul id="pendencias"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <img src="assinatura-doutormeza.png" alt="Oswaldo Meza @doutormeza" width="220" height="56">
+  <p>Painel independente de fiscalização cidadã. Dados públicos, com fonte em cada número.</p>
+</footer>
+<script src="dados.js?v=19"></script>
+<script src="app.js?v=19"></script>
+</body>
+</html>
